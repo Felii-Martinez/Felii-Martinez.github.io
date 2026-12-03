@@ -1056,7 +1056,8 @@
         "Worked on a five-person team analyzing every moving violation issued in Washington, D.C. in February 2020, using public data from Open Data DC, to see where violations happen most, whether residents or visitors commit more of them, and whether reporting is consistent across the city&rsquo;s eight wards. The team used the DC DMV&rsquo;s violation-code reference to decode each violation type.",
         "Led the data cleaning in Python and pandas: merged the violation records with zip codes the team reverse-geocoded from each violation&rsquo;s latitude and longitude (a run that took about 11 hours across the full dataset), trimmed the data to the fields the analysis needed (violation code, description, license plate state, and zip code), and removed coordinate and ID columns the analysis did not use.",
         "Cleaned a ward-to-zip-code lookup table the team built by web scraping, standardizing its values and ward identifiers so it could be joined to American Community Survey data for each ward, including race, median income, population, and housing figures.",
-        "Led the project&rsquo;s visualizations, turning the cleaned, combined dataset into charts for the team&rsquo;s final report."
+        "Led the project&rsquo;s visualizations, turning the cleaned, combined dataset into charts for the team&rsquo;s final report.",
+        "Found that violation counts were broadly similar across wards. Because the tickets do not record driver demographics, and several zip codes span more than one ward, the team treated ward-level demographic patterns as associations, not evidence about who was ticketed."
       ],
       tags: ["Python", "pandas", "Data cleaning", "Data visualization", "Open data"]
     },
