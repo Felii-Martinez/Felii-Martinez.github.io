@@ -265,6 +265,35 @@
   // Fields: slug (unique, lowercase-with-dashes), title, tag, summary (one sentence), date ("Month YYYY"), html (string).
   var POSTS = [
     {
+      slug: "overfitting-vs-underfitting",
+      title: "Overfitting vs. Underfitting",
+      tag: "Concepts",
+      summary: "An overfit model memorizes its training data and fails on new data, while an underfit model is too simple to learn the pattern at all; the goal is a model that generalizes.",
+      date: "December 2026",
+      html: '' +
+        '<p class="lede">A machine learning model is only useful if it works on data it has never seen. Two problems get in the way: <mark>overfitting</mark>, where a model learns its training data too closely, and <mark>underfitting</mark>, where it fails to learn the underlying pattern at all.</p>' +
+        '<h2>Training data vs. test data</h2>' +
+        '<p>To check how well a model generalizes, data is usually split in two. The model learns from the <mark>training set</mark>, then gets evaluated on a separate <mark>test set</mark> it never saw during training. Comparing performance on the two sets is the main way to spot either problem.</p>' +
+        '<h2>Overfitting: memorizing instead of learning</h2>' +
+        '<p>An overfit model fits the training data so closely that it picks up random noise and quirks along with the real pattern. It scores very well on the training set but noticeably worse on the test set. It is like a student who memorizes the answers to last year&rsquo;s exam instead of learning the material, and struggles as soon as the questions change. Overfitting is more likely with a very flexible model, many features, or a small amount of data.</p>' +
+        '<h2>Underfitting: too simple to learn</h2>' +
+        '<p>An underfit model is too simple to capture the relationship in the data, such as a straight line fit to a clearly curved trend. It performs poorly on both the training set and the test set, because it never learned the pattern in the first place.</p>' +
+        '<div class="scroll"><table><thead><tr><th></th><th>Underfitting</th><th>Good fit</th><th>Overfitting</th></tr></thead><tbody>' +
+        '<tr><td>Training performance</td><td>Poor</td><td>Good</td><td>Very good</td></tr>' +
+        '<tr><td>Test performance</td><td>Poor</td><td>Good</td><td>Poor</td></tr>' +
+        '<tr><td>Usual cause</td><td>Model too simple</td><td>Balanced complexity</td><td>Model too complex for the data</td></tr>' +
+        '</tbody></table></div>' +
+        '<h2>Seeing it in code</h2>' +
+        '<p>A decision tree makes the trade-off easy to see, because its <code>max_depth</code> setting controls how complex it can get:</p>' +
+        '<pre><span class="label">Python (scikit-learn)</span><code>from sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\nfor depth in [1, 5, None]:\n    model = DecisionTreeClassifier(max_depth=depth, random_state=42)\n    model.fit(X_train, y_train)\n    print(depth, model.score(X_train, y_train), model.score(X_test, y_test))</code></pre>' +
+        '<p>A depth of 1 often scores low on both sets, a sign of underfitting. With no depth limit, the tree can grow until it fits the training data almost perfectly, while its test score lags behind, a sign of overfitting. A moderate depth usually lands in between.</p>' +
+        '<h2>How to fix each one</h2>' +
+        '<ul><li><strong>Overfitting:</strong> collect more training data, use a simpler model or fewer features, apply <mark>regularization</mark> (a penalty on model complexity), or stop training earlier.</li>' +
+        '<li><strong>Underfitting:</strong> use a more flexible model, add more informative features, train longer, or reduce regularization.</li></ul>' +
+        '<h2>Why it matters</h2>' +
+        '<p>This balance is often described as the <mark>bias&ndash;variance trade-off</mark>: underfit models have high bias, while overfit models have high variance. A model that looks impressive on its training data proves very little on its own. The score that matters is how it performs on data it has not seen, which is why a held-out test set, or <mark>cross-validation</mark>, is a standard part of building any model.</p>'
+    },
+    {
       slug: "row-vs-column-oriented",
       title: "Row-Oriented vs. Column-Oriented Databases",
       tag: "Fundamentals",
