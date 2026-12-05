@@ -81,7 +81,7 @@
   .intro-avatar { position: absolute; left: 18px; bottom: -40px; width: 116px; height: 116px; border-radius: 50%; object-fit: cover; object-position: center 22%; border: 3px solid var(--bg); box-shadow: 0 0 0 1px var(--line); background: var(--surface2); }
 
   .index { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; overflow: hidden; }
-  .index-head, .row { display: grid; grid-template-columns: minmax(0, 1fr) 150px 74px; gap: 16px; padding: 12px 18px; align-items: baseline; }
+  .index-head, .row { display: grid; grid-template-columns: minmax(0, 1fr) 150px 96px; gap: 16px; padding: 12px 18px; align-items: baseline; }
   .index-head { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: var(--surface2); border-bottom: 1px solid var(--line); }
   .row { text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--line); padding-block: 18px; position: relative; }
   .row:last-child { border-bottom: 0; }
@@ -1453,7 +1453,7 @@
     return '<a class="row" href="#/' + p.slug + '" data-nav="">' +
       '<div><div class="row-title">' + esc(p.title) + '</div><div class="row-sum">' + esc(p.summary) + '</div></div>' +
       '<div class="row-tag">' + esc(p.tag) + (p.date ? '<span class="row-date">' + esc(p.date) + '</span>' : '') + '</div>' +
-      '<div class="row-time">' + p.min + ' min</div></a>';
+      '<div class="row-time">' + p.min + ' min read</div></a>';
   }
 
   function tile(href, label, count, desc) {
