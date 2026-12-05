@@ -264,6 +264,32 @@
   // Fields: slug (unique, lowercase-with-dashes), title, tag, summary (one sentence), date ("Month YYYY"), html (string).
   var POSTS = [
     {
+      slug: "type-i-vs-type-ii-errors",
+      title: "Type I vs. Type II Errors",
+      tag: "Concepts",
+      summary: "A Type I error is a false alarm that finds an effect that is not there, while a Type II error is a miss that overlooks an effect that is real, and reducing one usually means accepting more of the other.",
+      date: "December 2026",
+      html: '' +
+        '<p class="lede">Every statistical test can be wrong in two different ways. It can raise a false alarm, or it can miss something real. These are called <mark>Type I</mark> and <mark>Type II errors</mark>, and understanding the difference explains a lot about how tests are designed.</p>' +
+        '<h2>Starting from the null hypothesis</h2>' +
+        '<p>A hypothesis test starts from a <mark>null hypothesis</mark>, a default assumption such as &ldquo;the new checkout page does not change the conversion rate.&rdquo; The test then decides whether the data gives enough evidence to reject that assumption. Since the decision is based on a sample, it can land on the wrong side.</p>' +
+        '<h2>Type I error: a false alarm</h2>' +
+        '<p>A <mark>Type I error</mark> happens when a test rejects a null hypothesis that is actually true. In plain terms, it is a <mark>false positive</mark>: concluding the new page works better when the difference was really just chance. The probability of a Type I error is set by the significance level, written as <mark>alpha (&alpha;)</mark>. With the common choice of &alpha; = 0.05, a test accepts about a 5% chance of a false alarm when there is truly no effect.</p>' +
+        '<h2>Type II error: a missed effect</h2>' +
+        '<p>A <mark>Type II error</mark> happens when a test fails to reject a null hypothesis that is actually false. This is a <mark>false negative</mark>: the new page really is better, but the test does not detect it. Its probability is written as <mark>beta (&beta;)</mark>, and 1 &minus; &beta; is the test&rsquo;s <mark>power</mark>, the chance of catching an effect that is really there.</p>' +
+        '<div class="scroll"><table><thead><tr><th></th><th>Null hypothesis is true</th><th>Null hypothesis is false</th></tr></thead><tbody>' +
+        '<tr><td>Test rejects it</td><td>Type I error (false positive)</td><td>Correct detection</td></tr>' +
+        '<tr><td>Test does not reject it</td><td>Correct</td><td>Type II error (false negative)</td></tr>' +
+        '</tbody></table></div>' +
+        '<h2>Seeing it in code</h2>' +
+        '<p>A quick simulation shows what &alpha; means. Both groups below come from the same distribution, so any &ldquo;significant&rdquo; result is a false alarm:</p>' +
+        '<pre><span class="label">Python (NumPy and SciPy)</span><code>import numpy as np\nfrom scipy import stats\n\nrng = np.random.default_rng(0)\nfalse_alarms = 0\n\nfor _ in range(10000):\n    a = rng.normal(0, 1, 50)\n    b = rng.normal(0, 1, 50)\n    if stats.ttest_ind(a, b).pvalue &lt; 0.05:\n        false_alarms += 1\n\nprint(false_alarms / 10000)  # close to 0.05</code></pre>' +
+        '<h2>The trade-off between them</h2>' +
+        '<p>For a fixed sample size, the two errors pull against each other. Making the test stricter, for example lowering &alpha; from 0.05 to 0.01, reduces false alarms but makes real effects easier to miss. The main way to reduce both at once is to collect more data, which is why sample size is usually planned before an experiment starts.</p>' +
+        '<h2>Which error is worse?</h2>' +
+        '<p>It depends on the cost of each mistake. A spam filter that sends an important email to the spam folder makes a costly false positive. A medical screening test that misses a disease makes a costly false negative. Deciding which error matters more in a given situation is what should guide the choice of &alpha; and the size of the sample, not a default setting.</p>'
+    },
+    {
       slug: "overfitting-vs-underfitting",
       title: "Overfitting vs. Underfitting",
       tag: "Concepts",
